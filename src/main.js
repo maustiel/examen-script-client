@@ -75,6 +75,7 @@ let grandMelange = [...listeImages];
 
 
   tableauCartes.sort(() => Math.random() - 0.5);
+  // console.log("cartes pretes et mélangées :", tableauCartes);
 
  //generer les cartes dans le plateau
  for (let i = 0; i < tableauCartes.length; i++)  {
@@ -99,6 +100,8 @@ let grandMelange = [...listeImages];
 function gererClicCarte(event) {
   const carteCliquee = event.currentTarget;
   const imageDeLaCarte = carteCliquee.querySelector('img');
+
+  console.log("Clic sur l'animal :", carteCliquee.dataset.animal);
 
   //sécurité :verifie si le plateau est verrouillé
   if (verrouillePlateau) return;
@@ -125,6 +128,7 @@ function verifierPaire() {
  //si les cartes ont le même animal
   if (carte1.dataset.animal === carte2.dataset.animal) {
     pairesTrouvees++;
+    console.log("Paire trouvée ! Total :", pairesTrouvees);
     cartesRetournees = [];
 
     if (pairesTrouvees ===
